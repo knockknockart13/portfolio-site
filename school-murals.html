@@ -45,43 +45,6 @@
     body { font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
     ::-webkit-scrollbar { width: 0px; background: transparent; }
 
-    /* Infinite vertical scroll columns */
-    .scroll-viewport {
-      overflow: hidden;
-      height: 78vh;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
-      mask-image: linear-gradient(to bottom, transparent 0%, black 8%, black 92%, transparent 100%);
-    }
-
-    .scroll-track {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-      width: 100%;
-    }
-
-    .scroll-up   { animation: scrollUp   var(--speed, 40s) linear infinite; }
-    .scroll-down { animation: scrollDown var(--speed, 40s) linear infinite; }
-
-    @keyframes scrollUp {
-      from { transform: translateY(0); }
-      to   { transform: translateY(-50%); }
-    }
-    @keyframes scrollDown {
-      from { transform: translateY(-50%); }
-      to   { transform: translateY(0); }
-    }
-
-    /* Pause the whole track on hover for a closer look */
-    .scroll-viewport:hover .scroll-track {
-      animation-play-state: paused;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .scroll-track { animation: none !important; }
-      .scroll-viewport { height: auto; overflow: visible; -webkit-mask-image:none; mask-image:none; }
-    }
-
     /* ---- Theme toggle ---- */
     .theme-toggle {
       display: inline-flex; align-items: center; justify-content: center;
@@ -189,141 +152,77 @@
   </p>
 </section>
 
-<!-- INFINITE 3-COLUMN GALLERY -->
+<!-- GALLERY -->
 <section class="pb-32">
-  <div class="max-w-[1100px] mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+  <div class="max-w-[1100px] mx-auto px-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
 
-    <!-- Column 1: scrolls up -->
-    <div class="scroll-viewport rounded-3xl">
-      <div class="scroll-track scroll-up" style="--speed:38s;">
-        <!-- set A -->
-        <div class="group cursor-pointer">
-          <div class="overflow-hidden rounded-3xl aspect-[4/5] shadow-sm">
-            <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" src="sh-2.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
-          </div>
-        </div>
-        <div class="group cursor-pointer">
-          <div class="overflow-hidden rounded-3xl aspect-[4/3] shadow-sm">
-            <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" src="sh-7.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
-          </div>
-        </div>
-        <div class="group cursor-pointer">
-          <div class="overflow-hidden rounded-3xl aspect-square shadow-sm">
-            <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" loading="lazy" decoding="async" src="sh-33.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
-          </div>
-        </div>
-        <!-- set A duplicated for seamless loop -->
-        <div class="group cursor-pointer">
-          <div class="overflow-hidden rounded-3xl aspect-[4/5] shadow-sm">
-            <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" loading="lazy" decoding="async" src="sh-2.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
-          </div>
-        </div>
-        <div class="group cursor-pointer">
-          <div class="overflow-hidden rounded-3xl aspect-[4/3] shadow-sm">
-            <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" loading="lazy" decoding="async" src="sh-7.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
-          </div>
-        </div>
-        <div class="group cursor-pointer">
-          <div class="overflow-hidden rounded-3xl aspect-square shadow-sm">
-            <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" loading="lazy" decoding="async" src="sh-33.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
-          </div>
-        </div>
+    <div class="group cursor-pointer">
+      <div class="aspect-square overflow-hidden rounded-3xl shadow-sm">
+        <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" src="sh-2.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
       </div>
     </div>
 
-    <!-- Column 2: scrolls down (offset for variety) -->
-    <div class="scroll-viewport rounded-3xl">
-      <div class="scroll-track scroll-down" style="--speed:32s;">
-        <!-- set B -->
-        <div class="group cursor-pointer">
-          <div class="overflow-hidden rounded-3xl aspect-[4/3] shadow-sm">
-            <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" loading="lazy" decoding="async" src="sh-3.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
-          </div>
-        </div>
-        <div class="group cursor-pointer">
-          <div class="overflow-hidden rounded-3xl aspect-square shadow-sm">
-            <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" loading="lazy" decoding="async" src="sh-10.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
-          </div>
-        </div>
-        <div class="group cursor-pointer">
-          <div class="overflow-hidden rounded-3xl aspect-[4/5] shadow-sm">
-            <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" loading="lazy" decoding="async" src="sh-36.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
-          </div>
-        </div>
-        <!-- set B duplicated for seamless loop -->
-        <div class="group cursor-pointer">
-          <div class="overflow-hidden rounded-3xl aspect-[4/3] shadow-sm">
-            <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" loading="lazy" decoding="async" src="sh-3.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
-          </div>
-        </div>
-        <div class="group cursor-pointer">
-          <div class="overflow-hidden rounded-3xl aspect-square shadow-sm">
-            <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" loading="lazy" decoding="async" src="sh-10.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
-          </div>
-        </div>
-        <div class="group cursor-pointer">
-          <div class="overflow-hidden rounded-3xl aspect-[4/5] shadow-sm">
-            <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" loading="lazy" decoding="async" src="sh-36.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
-          </div>
-        </div>
+    <div class="group cursor-pointer">
+      <div class="aspect-square overflow-hidden rounded-3xl shadow-sm">
+        <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" src="sh-7.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
       </div>
     </div>
 
-    <!-- Column 3: scrolls up (different speed for parallax feel) -->
-    <div class="scroll-viewport rounded-3xl">
-      <div class="scroll-track scroll-up" style="--speed:45s;">
-        <!-- set C -->
-        <div class="group cursor-pointer">
-          <div class="overflow-hidden rounded-3xl aspect-square shadow-sm">
-            <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" loading="lazy" decoding="async" src="sh-4.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
-          </div>
-        </div>
-        <div class="group cursor-pointer">
-          <div class="overflow-hidden rounded-3xl aspect-[4/5] shadow-sm">
-            <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" loading="lazy" decoding="async" src="sh-29.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
-          </div>
-        </div>
-        <div class="group cursor-pointer">
-          <div class="overflow-hidden rounded-3xl aspect-[4/3] shadow-sm">
-            <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" loading="lazy" decoding="async" src="sh-37.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
-          </div>
-        </div>
-	<div class="group cursor-pointer">
-          <div class="overflow-hidden rounded-3xl aspect-[4/3] shadow-sm">
-            <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" loading="lazy" decoding="async" src="sh-41.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
-          </div>
-        </div>
-        <!-- set C duplicated for seamless loop -->
-        <div class="group cursor-pointer">
-          <div class="overflow-hidden rounded-3xl aspect-square shadow-sm">
-            <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" loading="lazy" decoding="async" src="sh-4.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
-          </div>
-        </div>
-        <div class="group cursor-pointer">
-          <div class="overflow-hidden rounded-3xl aspect-[4/5] shadow-sm">
-            <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" loading="lazy" decoding="async" src="sh-29.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
-          </div>
-        </div>
-        <div class="group cursor-pointer">
-          <div class="overflow-hidden rounded-3xl aspect-[4/3] shadow-sm">
-            <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" loading="lazy" decoding="async" src="sh-37.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
-          </div>
-        </div>
-	<div class="group cursor-pointer">
-          <div class="overflow-hidden rounded-3xl aspect-[4/3] shadow-sm">
-            <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" loading="lazy" decoding="async" src="sh-41.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
-          </div>
-        </div>
+    <div class="group cursor-pointer">
+      <div class="aspect-square overflow-hidden rounded-3xl shadow-sm">
+        <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" src="sh-33.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
+      </div>
+    </div>
+
+    <div class="group cursor-pointer">
+      <div class="aspect-square overflow-hidden rounded-3xl shadow-sm">
+        <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" loading="lazy" decoding="async" src="sh-3.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
+      </div>
+    </div>
+
+    <div class="group cursor-pointer">
+      <div class="aspect-square overflow-hidden rounded-3xl shadow-sm">
+        <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" loading="lazy" decoding="async" src="sh-10.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
+      </div>
+    </div>
+
+    <div class="group cursor-pointer">
+      <div class="aspect-square overflow-hidden rounded-3xl shadow-sm">
+        <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" loading="lazy" decoding="async" src="sh-36.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
+      </div>
+    </div>
+
+    <div class="group cursor-pointer">
+      <div class="aspect-square overflow-hidden rounded-3xl shadow-sm">
+        <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" loading="lazy" decoding="async" src="sh-4.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
+      </div>
+    </div>
+
+    <div class="group cursor-pointer">
+      <div class="aspect-square overflow-hidden rounded-3xl shadow-sm">
+        <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" loading="lazy" decoding="async" src="sh-29.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
+      </div>
+    </div>
+
+    <div class="group cursor-pointer">
+      <div class="aspect-square overflow-hidden rounded-3xl shadow-sm">
+        <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" loading="lazy" decoding="async" src="sh-37.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
+      </div>
+    </div>
+
+    <div class="group cursor-pointer">
+      <div class="aspect-square overflow-hidden rounded-3xl shadow-sm">
+        <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" loading="lazy" decoding="async" src="sh-41.webp" class="school-img w-full h-full object-cover group-hover:scale-105 transition duration-700">
       </div>
     </div>
 
   </div>
-
-  <p class="text-center text-sm text-apple-text mt-8">Hover a column to pause it and take a closer look.</p>
 </section>
 
 <!-- LIGHTBOX -->
 <div id="lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 p-4">
+  <button id="prev" class="absolute left-4 text-white text-4xl font-bold select-none">‹</button>
+  <button id="next" class="absolute right-4 text-white text-4xl font-bold select-none">›</button>
   <button id="lightbox-close" class="absolute top-4 right-4 bg-white rounded-full p-2 shadow text-xl">✕</button>
   <img alt="School wall mural painted by Knock.Knock.Art, Bengaluru" loading="lazy" decoding="async" id="lightbox-img" class="max-w-full max-h-full rounded-2xl shadow-2xl" />
 </div>
@@ -334,9 +233,16 @@
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
   const closeBtn = document.getElementById('lightbox-close');
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+  const images = Array.from(document.querySelectorAll('.school-img'));
 
-  function openLightbox(src) {
-    lightboxImg.src = src;
+  let currentIndex = 0;
+  let startX = 0;
+
+  function openLightbox(index) {
+    currentIndex = index;
+    lightboxImg.src = images[currentIndex].src;
     lightbox.classList.remove('hidden');
     lightbox.classList.add('flex');
     document.body.style.overflow = 'hidden';
@@ -348,14 +254,38 @@
     document.body.style.overflow = '';
   }
 
-  document.querySelectorAll('.school-img').forEach(img => {
-    img.addEventListener('click', () => openLightbox(img.src));
+  function showNext() {
+    currentIndex = (currentIndex + 1) % images.length;
+    lightboxImg.src = images[currentIndex].src;
+  }
+
+  function showPrev() {
+    currentIndex = (currentIndex - 1 + images.length) % images.length;
+    lightboxImg.src = images[currentIndex].src;
+  }
+
+  images.forEach((img, index) => {
+    img.addEventListener('click', () => openLightbox(index));
   });
 
   closeBtn.addEventListener('click', closeLightbox);
+  nextBtn.addEventListener('click', showNext);
+  prevBtn.addEventListener('click', showPrev);
   lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !lightbox.classList.contains('hidden')) closeLightbox();
+    if (lightbox.classList.contains('hidden')) return;
+    if (e.key === 'ArrowRight') showNext();
+    if (e.key === 'ArrowLeft') showPrev();
+    if (e.key === 'Escape') closeLightbox();
+  });
+
+  // Swipe support
+  lightboxImg.addEventListener('touchstart', e => startX = e.touches[0].clientX);
+  lightboxImg.addEventListener('touchend', e => {
+    const diff = e.changedTouches[0].clientX - startX;
+    if (diff > 50) showPrev();
+    if (diff < -50) showNext();
   });
 </script>
 
